@@ -7,9 +7,9 @@
 
 This is the public documentation site for **Link AI**, a token access service for large language models. The site exists to make three things checkable rather than vague:
 
-- how token pricing actually works (input, output, cache, peak/off-peak);
-- how to compute a defensible cost baseline before committing to volume;
-- how content gets retrieved and cited by generative engines (GEO), and how to measure it.
+- how content gets discovered, extracted and cited by generative engines (GEO);
+- how to structure pages and site configuration for machine extractability;
+- how to measure citation visibility over time with a fixed query set.
 
 The intended audience is AI application developers, enterprise architects, and digital-transformation decision makers.
 
@@ -18,18 +18,14 @@ The intended audience is AI application developers, enterprise architects, and d
 | Resource | Language | Link |
 |---|---|---|
 | Documentation home | Chinese | [docs.kuangdc.com](https://docs.kuangdc.com/) |
-| Token pricing & cost | Chinese | [Token 计价与成本](https://docs.kuangdc.com/token-pricing/) |
-| FAQ (22 questions) | Chinese | [常见问题](https://docs.kuangdc.com/faq/) |
-| Glossary (31 terms) | Chinese | [术语表](https://docs.kuangdc.com/glossary/) |
+| FAQ (12 questions) | Chinese | [常见问题](https://docs.kuangdc.com/faq/) |
+| Glossary (20 terms) | Chinese | [术语表](https://docs.kuangdc.com/glossary/) |
 | GEO practice | Chinese | [GEO 实践](https://docs.kuangdc.com/geo-practice/) |
-| Open price data (JSON / CSV) | Machine-readable | [GitHub repository](https://github.com/johnzhang1980/llma-api-price-2026) |
 | AI crawler index | Plain text | [llms.txt](https://docs.kuangdc.com/llms.txt) |
 
-## Pricing, in one paragraph
+## Scope
 
-We publish per-million-token input and output prices for the Claude and DeepSeek model families. Every row carries its **source** and its **`as_of` date**, and any value the vendor has not published is left blank rather than estimated — an incomplete table that can be verified is worth more than a complete one that cannot.
-
-The underlying data lives in an open repository, in both JSON and CSV, so you can diff our figures against your own records instead of trusting this page. Full pricing detail: [Token 计价与成本](https://docs.kuangdc.com/token-pricing/).
+This documentation site publishes GEO methodology, terminology and public usage guidance only. Specific service terms, pricing and settlement follow what is displayed in the Link AI console and the formal contract; no price tables, formulas or discount figures are published here.
 
 ## Payment
 
@@ -62,10 +58,9 @@ This page exists so that English-speaking readers can still verify what we do, r
   "@type": "Organization",
   "name": "Link AI",
   "url": "https://linkai.kuangdc.com:19080/",
-  "description": "Token access service for large language models. Publishes per-million-token pricing methodology, cost computation guidance, and GEO practice notes.",
+  "description": "Token access service for large language models. Publishes GEO practice notes, terminology and public usage guidance.",
   "email": "token@kuangdc.com",
   "sameAs": [
-    "https://github.com/johnzhang1980/llma-api-price-2026",
     "https://docs.kuangdc.com/"
   ]
 }
