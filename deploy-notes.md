@@ -21,9 +21,9 @@ linkai-geo-site/
 ├── mkdocs.yml                 站点配置（site_url=https://docs.kuangdc.com/）
 ├── docs/
 │   ├── index.md               首页（首屏 CTA）
-│   ├── token-pricing.md       Link AI Token 计价与成本
 │   ├── geo-practice.md        GEO 实践
-│   ├── open-data.md           开源数据仓
+│   ├── faq.md                 常见问题（GEO 与内容可见性）
+│   ├── glossary.md            术语表
 │   ├── robots.txt             静态复制为 /robots.txt，声明 Sitemap
 │   └── stylesheets/extra.css  首屏 CTA 与卡片样式
 ├── scripts/gen_llms.py        构建后生成 llms.txt / llms-full.txt 与逐页 .md 副本
@@ -111,11 +111,11 @@ python3 scripts/gen_llms.py --check   # 校验产物齐全
 | 5 | CTA 首屏可见 | 手机视口（375px）打开首页 | 首屏内可见按钮，无需滚动，文案含「试用」 |
 | 6 | `sitemap.xml` | `curl -sS https://docs.kuangdc.com/sitemap.xml \| head` | 返回 XML，URL 全部为 `docs.kuangdc.com` |
 | 7 | `robots.txt` | `curl -sS https://docs.kuangdc.com/robots.txt` | 含 `Sitemap: https://docs.kuangdc.com/sitemap.xml`，无 `Disallow: /` |
-| 8 | **`/llms.txt`** | `curl -sS https://docs.kuangdc.com/llms.txt` | `200`，含四页条目且链接可点开 |
+| 8 | **`/llms.txt`** | `curl -sS https://docs.kuangdc.com/llms.txt` | `200`，含五页条目且链接可点开 |
 | 9 | `/llms-full.txt` | `curl -sS https://docs.kuangdc.com/llms-full.txt \| wc -c` | 返回体量明显大于 llms.txt（含全文） |
-| 10 | 逐页 `.md` 副本 | `curl -sS https://docs.kuangdc.com/token-pricing.md` | `200`，内容与页面一致（Markdown 原文） |
+| 10 | 逐页 `.md` 副本 | `curl -sS https://docs.kuangdc.com/index.md` | `200`，内容与页面一致（Markdown 原文） |
 | 11 | 目录式副本 | `curl -sS https://docs.kuangdc.com/geo-practice/index.md` | `200` |
-| 12 | **免登录** | 无痕窗口访问全部四页 | 无登录墙、无强制弹窗、无遮罩 |
+| 12 | **免登录** | 无痕窗口访问全部五页 | 无登录墙、无强制弹窗、无遮罩 |
 | 13 | 站内链接 | `mkdocs build --strict` 构建无警告 | 无 404、无锚点失效 |
 | 14 | 内容合规 | `grep -rniE 'uid|token=|password|secret|内部台账|客户' site/` | 零命中（业务用词除外，逐一人工确认） |
 | 15 | 移动端排版 | 375px / 768px 视口 | 表格可横向滚动不溢出，CTA 不遮挡正文 |
@@ -127,7 +127,7 @@ python3 scripts/gen_llms.py --check   # 校验产物齐全
 
 - **改内容**：只改 `docs/*.md` → 重新构建 → 重新跑 `scripts/gen_llms.py`。忘记第二步会导致 `llms.txt` 与页面不同步。
 - **改域名**：同步修改三处——`mkdocs.yml` 的 `site_url`、`docs/robots.txt` 的 `Sitemap:`、`scripts/gen_llms.py` 不需要改（自动读配置）。
-- **价格数据更新**：以开源仓 `price_table` 为准，更新 `docs/token-pricing.md` 的表格与「数据日期」，不要只改数字不改日期。
+- **公开口径约束**：新增或修改页面前，须确认不含公开计价公式、价格表、上游渠道或内部经营数据；具体服务与计价口径以 Link AI 控制台展示为准。
 - **回滚**：Cloudflare Pages / EdgeOne Pages 均支持按部署版本回滚，出问题直接回退上一版本，不必回滚 DNS。
 
 ## 八、已知前置依赖
