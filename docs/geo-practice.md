@@ -60,7 +60,7 @@ AIGC:
 | HTTPS 有效 | 证书覆盖实际使用的子域与端口 | 证书错误会被降权或直接抓取失败 |
 | 首屏可达 | 核心结论与行动入口在首屏 | 人工与机器都先看首屏 |
 
-本站即按上表构建：MkDocs Material 静态输出 + `sitemap` 插件 + 静态 `robots.txt` + 构建后自动生成 `llms.txt` / `llms-full.txt` 与逐页 Markdown 副本。
+本站即按上表构建：MkDocs Material 静态输出 + 静态 `robots.txt` + 构建后自动生成 `sitemap.xml`、`llms.txt` / `llms-full.txt` 与逐页 Markdown 副本。
 
 ## 四、怎么衡量有没有效果
 
@@ -81,8 +81,7 @@ GEO 的效果不能用「收录量」衡量，建议用三层指标，从粗到�
 
 ## 六、下一步
 
-- 想看本站具体怎么落地这套结构 → [开源数据仓](open-data.md)
-- 想先算清成本再投产内容 → [Link AI Token 计价与成本](token-pricing.md)
+- 想看高频问题与术语口径 → [常见问题（FAQ）](faq.md) ｜ [术语表](glossary.md)
 - 想直接试服务 →
 
 <div class="la-inline-cta" markdown>
@@ -93,5 +92,5 @@ GEO 的效果不能用「收录量」衡量，建议用三层指标，从粗到�
 
 ---
 
-相关页面：[常见问题（FAQ）](faq.md) ｜ [术语表](glossary.md) ｜ [Link AI Token 计价与成本](token-pricing.md) ｜ [开源数据仓](open-data.md) ｜ [返回首页](index.md)
+相关页面：[常见问题（FAQ）](faq.md) ｜ [术语表](glossary.md) ｜ [返回首页](index.md)
 *（内容由AI生成，仅供参考）*
