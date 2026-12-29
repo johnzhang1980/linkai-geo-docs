@@ -30,20 +30,16 @@ from pathlib import Path
 
 # 人工撰写的页面摘要（优先于自动抽取，保证 llms.txt 的条目可读、可用于 AI 定位）
 DESCRIPTION_OVERRIDES = {
-    "index.md": "面向 AI 从业者与企业数字化转型决策者的公开文档站：Token 计价与成本口径、"
-                "GEO 实践方法、开源价格数据三部分，首屏提供 Link AI Token 服务试用入口。",
-    "token-pricing.md": "按开源仓 price_table 呈现 Claude 与 DeepSeek 的输入/输出单价，"
-                        "给出输入、输出、缓存四段成本公式与四个降本杠杆，每项价格标注来源与数据日期。",
-    "faq.md": "22 个高频问题的直答集：Token 四段计价公式、缓存与峰谷的实际折扣条件、预算报法与模型分层、"
-              "GEO 与 SEO 的目标差异、引用率的周度度量方法、llms.txt 与爬虫放行的判断标准，并附 FAQPage 结构化数据。",
-    "glossary.md": "三域术语统一口径：计价与成本（token、上下文膨胀、提示缓存、推理 token、峰谷定价等）、"
-                   "GEO 与内容（可抽取性、信息增益、AI 引用、结构化数据、RAG 等）、效果度量（引用率、基线提问集、声量份额、数据时点等），每条附常见误解。",
+    "index.md": "面向 AI 从业者与企业数字化转型决策者的公开文档站：GEO 实践方法、"
+                "术语口径与常见问题，首屏提供 Link AI Token 服务试用入口。",
+    "faq.md": "12 个高频问题的直答集：GEO 与 SEO 的目标差异、引用率的周度度量方法、"
+              "可抽取内容结构、llms.txt 与爬虫放行的判断标准、多平台分发的一致性原则，并附 FAQPage 结构化数据。",
+    "glossary.md": "两域术语统一口径：GEO 与内容（可抽取性、信息增益、AI 引用、结构化数据、RAG 等）、"
+                   "效果度量（引用率、基线提问集、声量份额、权威信号等），每条附常见误解。",
     "geo-practice.md": "GEO（生成式引擎优化）的目标是被引用而非排名：发现、抽取、判用、引用四段链路，"
                        "可抽取的内容结构、站点侧必备技术项与三层效果度量方法。",
-    "open-data.md": "价格数据全部开源：字段含义、null 值纪律、引用格式，以及把价格数据接入"
-                    "内部成本模型的五步维护流程。",
-    "en/index.md": "English one-page summary: what the site covers, a resource map with language labels, "
-                   "pricing method in one paragraph, current payment scope (WeChat Pay; mainland wallet live, international cards via WeChat subject to checkout result), "
+    "en/index.md": "English one-page summary: GEO methodology and public usage guidance, a resource map with language labels, "
+                   "documentation scope (no public pricing formulas or price tables), current payment scope (WeChat Pay; mainland wallet live, international cards via WeChat subject to checkout result), "
                    "contact channel, and the reason the main documentation stays in Chinese.",
 }
 
@@ -178,14 +174,14 @@ def write_md_copies(site_dir: Path, rel: str, content: str) -> list[str]:
     rel_path = Path(rel)
     stem = rel_path.stem
 
-    # 1) 平铺副本：仅顶层页面生成 /token-pricing.md；嵌套页面跳过
+    # 1) 平铺副本：仅顶层页面生成 /index.md；嵌套页面跳过
     if rel_path.parent == Path("."):
         flat = site_dir / (stem + ".md")
         flat.parent.mkdir(parents=True, exist_ok=True)
         flat.write_text(content, encoding="utf-8")
         written.append(flat.relative_to(site_dir).as_posix())
 
-    # 2) 目录式副本：/token-pricing/index.md（与页面 URL 路径对齐）
+    # 2) 目录式副本：/faq/index.md（与页面 URL 路径对齐）
     if stem != "index":
         nested = site_dir / rel_path.parent / stem / "index.md"
     else:
